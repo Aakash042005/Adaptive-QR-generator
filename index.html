@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive QR Code Generator</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QR Code Styling Library -->
+    <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <!-- Color Thief for logo color extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.umd.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!--Css link-->
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+
+<body class="bg-slate-100 text-slate-800 flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-lg p-6 md:p-8 grid lg:grid-cols-2 gap-8">
+        
+        <!-- Left Side: Controls and Inputs -->
+        <div class="flex flex-col space-y-6">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900">QR Code Studio</h1>
+                <p class="text-slate-500 mt-1">Create responsive, beautiful QR codes for any content.</p>
+            </div>
+
+            <!-- Content Type Tabs -->
+            <div>
+                <div class="flex border-b border-slate-200">
+                    <button class="tab-btn tab-active py-2 px-4 font-medium text-sm" data-tab="link">Link / Text</button>
+                    <button class="tab-btn py-2 px-4 font-medium text-sm text-slate-500" data-tab="image">Image</button>
+                    <button class="tab-btn py-2 px-4 font-medium text-sm text-slate-500" data-tab="video">Video</button>
+                    <button class="tab-btn py-2 px-4 font-medium text-sm text-slate-500" data-tab="pdf">PDF</button>
+                </div>
+                <div class="pt-4">
+                    <!-- Link/Text Content -->
+                    <div id="tab-content-link" class="tab-content">
+                        <label for="url-input" class="block text-sm font-medium text-slate-700 mb-1">Enter URL or any text</label>
+                        <input type="text" id="url-input" value="https://www.instagram.com/" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="e.g., https://example.com/memories">
+                    </div>
+                    <!-- Image/Video/PDF Guidance Content -->
+                    <div id="tab-content-image" class="tab-content hidden">
+                        <p class="text-sm text-slate-600 bg-slate-100 p-3 rounded-lg">
+                            <strong class="block">How to link to an image:</strong>
+                            1. Upload your image to a hosting service (like Imgur, Google Photos, etc.).<br>
+                            2. Get the public, direct share link.<br>
+                            3. Paste the link in the "Link / Text" tab.
+                        </p>
+                    </div>
+                    <div id="tab-content-video" class="tab-content hidden">
+                         <p class="text-sm text-slate-600 bg-slate-100 p-3 rounded-lg">
+                            <strong class="block">How to link to a video:</strong>
+                            1. Upload your video to a service like YouTube, Vimeo, or a cloud drive.<br>
+                            2. Get the public share link.<br>
+                            3. Paste the link in the "Link / Text" tab.
+                        </p>
+                    </div>
+                    <div id="tab-content-pdf" class="tab-content hidden">
+                         <p class="text-sm text-slate-600 bg-slate-100 p-3 rounded-lg">
+                            <strong class="block">How to link to a PDF:</strong>
+                            1. Upload your PDF to a cloud service (like Google Drive, Dropbox, etc.).<br>
+                            2. Get the public share link.<br>
+                            3. Paste the link in the "Link / Text" tab.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gradient Color Pickers & Auto-Match Toggle -->
+            <div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="color1" class="block text-sm font-medium text-slate-700 mb-1">Gradient Start</label>
+                        <input type="color" id="color1" value="#8A2BE2" class="w-full h-10 p-1 border border-slate-300 rounded-lg cursor-pointer">
+                    </div>
+                    <div>
+                        <label for="color2" class="block text-sm font-medium text-slate-700 mb-1">Gradient End</label>
+                        <input type="color" id="color2" value="#4682B4" class="w-full h-10 p-1 border border-slate-300 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center">
+                    <input id="auto-color-checkbox" type="checkbox" checked class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                    <label for="auto-color-checkbox" class="ml-2 block text-sm text-slate-800">Auto-match logo colors</label>
+                </div>
+            </div>
+
+            <!-- Logo Selection -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Choose a Logo</label>
+                <div class="flex flex-wrap gap-3 items-center">
+                    <img src="https://img.icons8.com/color/48/000000/instagram-new--v1.png" alt="Instagram" class="logo-option w-10 h-10 p-1 rounded-full cursor-pointer hover:bg-slate-200 transition logo-selected" data-logo="https://img.icons8.com/color/48/000000/instagram-new--v1.png">
+                    <img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook" class="logo-option w-10 h-10 p-1 rounded-full cursor-pointer hover:bg-slate-200 transition" data-logo="https://img.icons8.com/color/48/000000/facebook-new.png">
+                    <img src="https://img.icons8.com/color/48/000000/tiktok--v1.png" alt="TikTok" class="logo-option w-10 h-10 p-1 rounded-full cursor-pointer hover:bg-slate-200 transition" data-logo="https://img.icons8.com/color/48/000000/tiktok--v1.png">
+                    <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" class="logo-option w-10 h-10 p-1 rounded-full cursor-pointer hover:bg-slate-200 transition" data-logo="https://img.icons8.com/color/48/000000/youtube-play.png">
+                    <img src="https://img.icons8.com/ios-filled/50/000000/x.png" alt="X/Twitter" class="logo-option w-10 h-10 p-1 rounded-full cursor-pointer hover:bg-slate-200 transition" data-logo="https://img.icons8.com/ios-filled/50/000000/x.png">
+                    <label for="logo-upload" class="w-10 h-10 flex items-center justify-center bg-slate-100 border-2 border-dashed border-slate-300 rounded-full cursor-pointer hover:bg-slate-200 transition" title="Upload custom logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                        <input type="file" id="logo-upload" class="hidden" accept="image/*">
+                    </label>
+                </div>
+            </div>
+
+            <!-- QR Style Selection -->
+            <div>
+                <label for="style-select" class="block text-sm font-medium text-slate-700 mb-1">QR Style</label>
+                <select id="style-select" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition bg-white">
+                    <option value="rounded" selected>Rounded</option>
+                    <option value="dots">Dots</option>
+                    <option value="classy">Classy</option>
+                    <option value="classy-rounded">Classy Rounded</option>
+                    <option value="square">Square</option>
+                    <option value="extra-rounded">Extra Rounded</option>
+                </select>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                <button id="download-btn" class="w-full bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform transform hover:scale-105">
+                    Download QR Code
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Side: QR Code Display -->
+        <div class="bg-slate-50 rounded-xl flex items-center justify-center p-4 sm:p-6 aspect-square min-h-[300px]">
+            <div id="canvas" class="w-full h-full"></div>
+        </div>
+    </div>
+
+    <script src="/JS/script.js">
+        
+    </script>
+</body>
+</html>
